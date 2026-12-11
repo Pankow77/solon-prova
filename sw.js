@@ -1,5 +1,5 @@
 /* Cache dei file del sito. Non legge e non scrive il registro né la memoria del browser. */
-const CACHE = 'solon-beta-c2';
+const CACHE = 'solon-beta-c3';
 const FILES = [
   "./",
   "./index.html",

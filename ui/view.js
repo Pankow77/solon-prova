@@ -576,10 +576,16 @@ export function mount(root, app, options = {}) {
     video.src = 'assets/video/falena.mp4';
     video.playsInline = true;
     video.setAttribute('playsinline', '');
+    video.preload = 'auto';
+    video.poster = 'assets/rilettura/falena-fosfori.png';
     layer.append(video);
     root.append(layer);
     let started = false;
+    let startedAt = 0;
+    let closed = false;
     const finish = () => {
+      if (closed) return;
+      closed = true;
       app.storage.set(KEYS.falena, '1');
       video.pause();
       layer.remove();
@@ -590,10 +596,13 @@ export function mount(root, app, options = {}) {
     layer.addEventListener('pointerdown', () => {
       if (!started) {
         started = true;
+        startedAt = Date.now();
         const playing = video.play();
         if (playing) playing.catch(finish);
         return;
       }
+      // Un tocco salta il clip, ma non nei primi due secondi (evita il doppio tocco).
+      if (Date.now() - startedAt < 2000) return;
       finish();
     });
   }

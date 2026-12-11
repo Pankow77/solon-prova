@@ -167,6 +167,7 @@ export function createApp(options = {}) {
       storage.remove(KEYS.state);
       storage.remove(KEYS.providerKey);
       storage.remove(KEYS.gate);
+      storage.remove(KEYS.falena);
       journal = createJournal(crypto.randomUUID());
       state = createState(options.seed ?? 1);
       return { cleared: true, transcript: false };
