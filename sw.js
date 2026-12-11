@@ -1,5 +1,5 @@
 /* Cache dei file del sito. Non legge e non scrive il registro né la memoria del browser. */
-const CACHE = 'solon-0.9-beta';
+const CACHE = 'solon-beta-c2';
 const FILES = [
   "./",
   "./index.html",
@@ -12,8 +12,9 @@ const FILES = [
   "./assets/fonts/IBMPlexMono-Bold.ttf",
   "./assets/fonts/IBMPlexMono-Regular.ttf",
   "./assets/fonts/LICENZE.txt",
-  "./assets/icona-beta-192.png",
-  "./assets/icona-beta-512.png",
+  "./assets/icons/icon-192.png",
+  "./assets/icons/icon-512.png",
+  "./assets/icons/icon-maskable-512.png",
   "./assets/innesti/LEGGIMI.txt",
   "./assets/innesti/camera.png",
   "./assets/innesti/meret.png",
@@ -79,7 +80,7 @@ const FILES = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))));
   self.skipWaiting();
 });
 
@@ -95,11 +96,12 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  event.respondWith(caches.match(request).then((hit) => hit || fetch(request).then((response) => {
+  // Prima la rete (versione aggiornata), poi la cache se si e' offline.
+  event.respondWith(fetch(request, { cache: 'no-cache' }).then((response) => {
     if (response.ok) {
       const copy = response.clone();
       caches.open(CACHE).then((cache) => cache.put(request, copy));
     }
     return response;
-  })));
+  }).catch(() => caches.match(request, { ignoreSearch: true })));
 });

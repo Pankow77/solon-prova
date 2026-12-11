@@ -16,7 +16,7 @@
   <div id="root"></div>
   <script type="module" src="ui/boot.js"></script>
   <script>
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((r) => r.update()); let r0 = false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (r0) return; r0 = true; location.reload(); }); }
   </script>
 </body>
 </html>
