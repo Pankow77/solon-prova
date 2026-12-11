@@ -50,5 +50,6 @@ export const KEYS = {
   attempts: 'solon.attempts',
   held: 'solon.held',
   gate: 'solon.gate',
+  falena: 'solon.falenaVista',
   providerKey: 'solon.providerKey',
 };

@@ -22,7 +22,8 @@ export function properNames(value) {
     const after = text.slice(index + raw.length);
     const prevChar = before.replace(/\s+$/u, '').slice(-1);
     const atLineStart = before.trim() === '';
-    const afterSentence = prevChar === '.' || prevChar === '!' || prevChar === '?' || before.trimEnd().endsWith('…');
+    const afterQuote = /[«“"]$/u.test(before.replace(/\s+$/u, ''));
+    const afterSentence = prevChar === '.' || prevChar === '!' || prevChar === '?' || before.trimEnd().endsWith('…') || afterQuote;
     const followedByComma = /^,/u.test(after);
     if (!isCapitalWord(raw)) {
       lastEnd = index + raw.length;

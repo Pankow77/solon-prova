@@ -27,8 +27,7 @@ export function advanceClock(state) {
       const nextRoom = SCENES[sceneIndex + 1];
       sceneIndex += 1;
       turnsInScene = 0;
-      if (nextRoom !== room) turnsInRoom = 0;
-      else if (roomDone) turnsInRoom = 0;
+      turnsInRoom = 0;
       room = nextRoom;
     }
   } else if (roomDone) {

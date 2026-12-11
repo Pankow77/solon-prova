@@ -59,6 +59,15 @@ export function drawSigil(canvas, { scale = 1, amplitude = 1, rain = 0, phase = 
   }
   ctx.stroke();
   ctx.restore();
+  ctx.save();
+  ctx.globalAlpha = 0.45;
+  ctx.fillStyle = colorOf('--muted', 'gray');
+  ctx.font = `${Math.max(8, radius * 0.34)}px "EB Garamond", serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.shadowBlur = 0;
+  ctx.fillText('Σ', cx, cy);
+  ctx.restore();
 }
 
 export function sigilScaleForLumen(lumen) {

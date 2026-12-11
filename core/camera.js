@@ -5,9 +5,11 @@ import { consume } from './lumen.js';
 import { afterCamera } from './load.js';
 
 const YES = new Set([
-  'tiene', 'tenuto', 'tenuta', 'scritto', 'scritta', 'smette', 'smesso', 'smessa',
+  'tiene', 'tenuto', 'tenuta', 'tengo', 'stringo', 'stretto', 'stretta',
+  'scritto', 'scritta', 'scrivo', 'smette', 'smesso', 'smessa',
   'si', 'sì', 'fatto', 'fatta', 'pronto', 'pronta', 'ok', 'ecco', 'confermo',
   'conferma', 'ferma', 'fermo', 'fermato', 'basta', 'chiuso', 'chiusa',
+  'gira', 'girato', 'girata', 'avvito', 'avvitato',
 ]);
 
 export function confirms(input) {
@@ -35,8 +37,14 @@ export function currentPrompt(state) {
   if (state.camera.step === 'pact') {
     return state.camera.long ? lines.cameraPact : lines.cameraPactShort;
   }
-  if (state.camera.step === 'valve') return lines.cameraRetry;
+  if (state.camera.step === 'valve') return valveLine(state);
   return lines.cameraIntro;
+}
+
+export function valveLine(state) {
+  const misses = state.camera.misses || 0;
+  const variants = [lines.cameraRetry, lines.cameraValveB, lines.cameraValveC];
+  return variants[misses % variants.length];
 }
 
 export function enterCamera(state, { long = false } = {}) {
@@ -49,11 +57,13 @@ export function enterCamera(state, { long = false } = {}) {
     phase: lumen <= 0 ? 'final' : 'camera',
     room: lumen <= 0 ? state.room : 'camera',
     lumen,
+    turnsInRoom: 0,
     camera: {
       ...state.camera,
       step: lumen <= 0 ? 'closed' : 'valve',
       long: isLong,
       from,
+      misses: 0,
     },
   };
 }

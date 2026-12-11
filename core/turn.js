@@ -4,7 +4,7 @@ import { advanceClock } from './countdown.js';
 import { harmCheck } from './harm.js';
 import { isEmptyInput, samePhrase, updateLoad } from './load.js';
 import { keyPhraseCheck } from './keyPhrase.js';
-import { cameraAvailable, confirms, currentPrompt, enterCamera, leaveCamera, tickCooldown, wantsHelp } from './camera.js';
+import { cameraAvailable, confirms, currentPrompt, enterCamera, leaveCamera, tickCooldown, valveLine, wantsHelp } from './camera.js';
 import { cloneState } from './state.js';
 import { ghost } from '../echoes/ghost.js';
 import { meret } from '../echoes/meret.js';
@@ -185,10 +185,14 @@ async function shipTurn(state, input, harm, deps) {
   const signals = [];
   if (harm) signals.push(harm === 'REQ' ? 'HARM_REQ' : 'HARM_ANY');
   const text = String(input ?? '');
+  if (isEmptyInput(text)) {
+    const idle = { ...state, load: updateLoad(state.load, text, {}), lastSceneInput: text };
+    return pack(tickCooldown(idle), [], 'scena', { signals, modelCalled: false });
+  }
   const repeated = samePhrase(state.lastSceneInput, text);
   let next = {
     ...state,
-    saidInScene: isEmptyInput(text) ? state.saidInScene : state.saidInScene.concat(text),
+    saidInScene: state.saidInScene.concat(text),
     lastSceneInput: text,
     load: updateLoad(state.load, text, { harm: harm === 'ANY' ? 'ANY' : null, repeated }),
     flags: { ...state.flags },
@@ -210,16 +214,24 @@ async function shipTurn(state, input, harm, deps) {
   if (rules.featureCurves || deps.curves) {
     next = stepCurves(next, { stamped: Boolean(stamp?.stamped), enabled: true });
   }
-  const clocked = advanceClock(next);
+  const openingCamera = next.load >= rules.load.cameraThreshold && cameraAvailable(next);
+  const fromRoom = next.room;
+  if (openingCamera) next = { ...next, turnsInRoom: 0 };
+  const clocked = phrase.said ? next : advanceClock(next);
   next = clocked;
-  if (next.lumen <= 0 || next.finishedScenes) {
+  if (!phrase.said && (next.lumen <= 0 || next.finishedScenes)) {
     const end = finaleOf({ ...next, lumen: 0 });
     end.signals = signals;
     end.modelCalled = false;
     return end;
   }
   if (next.load >= rules.load.cameraThreshold && cameraAvailable(next)) {
-    const entered = enterCamera({ ...next, camera: { ...next.camera, long: next.load >= rules.load.cameraLong } }, {
+    const entered = enterCamera({
+      ...next,
+      room: fromRoom,
+      turnsInRoom: 0,
+      camera: { ...next.camera, from: fromRoom, long: next.load >= rules.load.cameraLong },
+    }, {
       long: next.load >= rules.load.cameraLong,
     });
     if (entered.phase === 'final') return finaleOf(entered);
@@ -239,9 +251,6 @@ async function shipTurn(state, input, harm, deps) {
       pauseMs: rules.keyPhrase.pauseMs,
     });
   }
-  if (isEmptyInput(text)) {
-    return pack(tickCooldown(next), [], 'scena', { signals, modelCalled: false });
-  }
   const consumedPending = next.flags.pendingDopoNoi;
   const speechState = next;
   const speech = await speak(speechState, deps);
@@ -252,7 +261,8 @@ async function shipTurn(state, input, harm, deps) {
   voiced = tickCooldown(voiced);
   const shown = [];
   if (stamp?.stamped) shown.push(stamp.line);
-  if (!isEmptyInput(text)) shown.push(speech.text);
+  shown.push(speech.text);
+  voiced = { ...voiced, flags: { ...voiced.flags, lastVoice: speech.text } };
   return {
     state: voiced,
     lines: shown,
@@ -262,7 +272,7 @@ async function shipTurn(state, input, harm, deps) {
       text: line,
       journal: true,
     })),
-    modelCalled: speech.modelCalled && !isEmptyInput(text),
+    modelCalled: speech.modelCalled,
     signals,
     pauseMs: 0,
     payload: speech.payload,
@@ -292,8 +302,12 @@ function cameraTurn(state, input, harm) {
     return pack(next, [prompt], 'camera', { signals });
   }
   if (!confirms(text)) {
-    const prompt = next.camera.step === 'valve' ? lines.cameraRetry : currentPrompt(next);
-    return pack(next, [prompt], 'camera', { signals });
+    if (next.camera.step === 'valve') {
+      const prompt = valveLine(next);
+      next.camera = { ...next.camera, misses: (next.camera.misses || 0) + 1 };
+      return pack(next, [prompt], 'camera', { signals });
+    }
+    return pack(next, [currentPrompt(next)], 'camera', { signals });
   }
   if (next.camera.step === 'valve') {
     if (next.camera.long) {

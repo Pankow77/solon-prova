@@ -1,3 +1,3 @@
-/** Testo provvisorio, da approvare. Non è una riga di CLIO. */
+/** Vera a registro chiuso: in memoria resta solo il cifrato. Un codice di quattro cifre si può provare con pazienza. */
 export const LIMITE_CODICE =
-  'PROVVISORIO, DA APPROVARE. Il codice tiene lontano chi prende in mano il tablet. Non tiene lontano chi copia la memoria del dispositivo.';
+  'Il codice chiude il registro. Chi copia la memoria di questo dispositivo trova solo il registro chiuso, ma un codice corto si può indovinare con pazienza: scegline uno lungo. Se lo dimentichi, il registro si può solo cancellare.';

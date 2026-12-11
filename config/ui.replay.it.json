@@ -1,13 +1,12 @@
 {
-  "grafica": "TODO",
-  "posizione": "TODO",
-  "font": "TODO",
-  "colori": "TODO",
-  "menu": "TODO",
-  "scorrimento": "TODO",
-  "etichette": "TODO",
-  "vuoto": "TODO",
-  "nota": "TODO (grafica e posizione da Cristiano, rifinitura Rafael)",
+  "menu": "Registro di bordo",
+  "scorrimento": "Scorri piano. La nave ricorda in ordine.",
+  "etichette": {
+    "nave": "CLIO",
+    "tu": "Tu",
+    "camera": "Detto nella Camera"
+  },
+  "vuoto": "Il registro è vuoto. La nave non ha ancora niente da ricordare.",
   "codice": {
     "imposta": "Il registro si chiude con un codice scelto da te. Serve per riaprirlo. Non viene scritto da nessuna parte.",
     "lunghezza": "Da quattro a otto cifre.",
@@ -16,6 +15,7 @@
     "soloCifre": "Quattro cifre almeno, otto al massimo. Solo cifre.",
     "chiudi": "Chiudi il registro",
     "apri": "Il registro è chiuso. Dimmi il codice.",
+    "leggi": "Apri il registro",
     "sbagliato": "Non è questo. Il registro resta chiuso.",
     "attesa": "Aspetta ancora un poco prima di riprovare.",
     "perso": "Senza il codice il registro non si apre. Si può solo cancellare.",

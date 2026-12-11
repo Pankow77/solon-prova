@@ -26,6 +26,8 @@
   "meretStamp": "Timbro. Il reattore non cambia.",
   "cameraIntro": "Camera di decompressione. Una paratia con le valvole in fila, il metallo bagnato di condensa. Quella a sinistra perde un filo bianco di vapore. La chiave a molla è sul gancio. Stringila. Dimmi quando tiene.",
   "cameraRetry": "Ancora. La valvola perde ancora.",
+  "cameraValveB": "La chiave è sul gancio. Stringila. Il vapore esce ancora.",
+  "cameraValveC": "Il filo bianco non si ferma. Dimmi quando tiene.",
   "cameraLog": "Tiene. Ora il log: un quaderno di bordo con la penna legata a un filo. Scrivi solo lo strumento e il posto. Dimmi quando è scritto.",
   "cameraPact": "Scritto. Resta l'accordo: tu tieni la mano sulla valvola, io tengo il conto, e nessuno aggiunge altro finché il vapore non smette di battere. Dimmi quando smette.",
   "cameraPactShort": "Resta l'accordo: tu tieni la mano sulla valvola, io tengo il conto, e nessuno aggiunge altro finché il vapore non smette di battere. Dimmi quando smette.",

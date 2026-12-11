@@ -13,7 +13,17 @@ export function offlineFor(state) {
     ...state,
     saidInScene: state.saidInScene.concat(echoed),
   };
-  const filtered = filterVoice(filled, shadow, { limitWords: false });
-  if (!filtered.empty) return filtered.text;
-  return scene.fallback.replaceAll('{name}', name);
+  let text = filterVoice(filled, shadow, { limitWords: false }).text;
+  if (!text) text = scene.fallback.replaceAll('{name}', name);
+  if (alreadySigned(state)) text = text.replaceAll('Firma qui. ', '').replaceAll('Firma qui', '');
+  if (text && text === state.flags?.lastVoice) {
+    const alt = scene.fallback.replaceAll('{name}', name).replaceAll('Firma qui. ', '').replaceAll('Firma qui', '');
+    if (alt && alt !== text) text = alt;
+  }
+  return text.trim();
+}
+
+function alreadySigned(state) {
+  const bag = [...(state.saidInScene || []), state.profile?.q1, state.profile?.q2];
+  return bag.some((line) => /\bfirm/iu.test(String(line || '')));
 }

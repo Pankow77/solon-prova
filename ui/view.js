@@ -5,7 +5,8 @@ import { contractionFrame, drawSigil, sigilScaleForLumen } from './sigil.js';
 import { GLASS, mothOpacity, replayCopy } from './replay.js';
 import { KEYS } from './storage.js';
 import { LIMITE_CODICE } from './limite.js';
-import { PLACEHOLDER, SLOTS } from './innesti.js';
+import { CORRIDOR_PLATE, PLACEHOLDER, SLOTS } from './innesti.js';
+import { RELEASE } from './version.js';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -14,29 +15,6 @@ function el(tag, className, text) {
   if (className) node.className = className;
   if (text != null) node.textContent = text;
   return node;
-}
-
-function startDictation(field) {
-  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!Speech) {
-    field.focus();
-    return;
-  }
-  const heard = new Speech();
-  heard.lang = 'it-IT';
-  heard.onresult = (event) => {
-    const said = event.results?.[0]?.[0]?.transcript || '';
-    if (!said) return;
-    field.value = field.value ? `${field.value} ${said}` : said;
-    field.dispatchEvent(new Event('input', { bubbles: true }));
-    field.focus();
-  };
-  heard.onerror = () => field.focus();
-  try {
-    heard.start();
-  } catch {
-    field.focus();
-  }
 }
 
 export function mount(root, app, options = {}) {
@@ -70,7 +48,7 @@ export function mount(root, app, options = {}) {
   const corridor = el('img', 'plate corridor');
   corridor.src = 'assets/lastre/corridor-plate-noring.png';
   corridor.alt = '';
-  const ticks = el('div', 'ticks');
+  const ticks = el('div', 'ticks hidden');
   const lamps = [];
   for (let i = 0; i < 10; i += 1) {
     const lamp = document.createElement('i');
@@ -112,11 +90,7 @@ export function mount(root, app, options = {}) {
   input.setAttribute('aria-label', 'A bordo');
   const send = el('button', '', '>');
   send.type = 'submit';
-  const detta = el('button', 'detta', 'Detta');
-  detta.type = 'button';
-  detta.setAttribute('aria-label', 'Detta');
-  detta.addEventListener('click', () => startDictation(input));
-  form.append(input, detta, send);
+  form.append(input, send);
   glass.append(log, form);
   terminal.append(frame, glass);
   const listen = document.createElement('input');
@@ -166,41 +140,61 @@ export function mount(root, app, options = {}) {
   }
   requestAnimationFrame(frameSigils);
 
-  function showInnesto(img, key, mark) {
-    img.classList.add('hidden');
-    if (mark) mark.classList.remove('hidden');
+  let plateToken = 0;
+  function probeSlot(key, onOk, onMiss) {
+    const token = ++plateToken;
     const probe = new Image();
     probe.onload = () => {
-      img.src = SLOTS[key];
-      img.classList.remove('hidden');
-      if (mark) mark.classList.add('hidden');
+      if (token !== plateToken) return;
+      onOk();
     };
     probe.onerror = () => {
-      img.removeAttribute('src');
-      img.classList.add('hidden');
-      if (mark) mark.classList.remove('hidden');
+      if (token !== plateToken) return;
+      onMiss();
     };
     probe.src = SLOTS[key];
   }
 
+  function showInnesto(img, key, mark) {
+    img.classList.add('hidden');
+    if (mark) mark.classList.remove('hidden');
+    probeSlot(key, () => {
+      img.src = SLOTS[key];
+      img.classList.remove('hidden');
+      if (mark) mark.classList.add('hidden');
+    }, () => {
+      img.removeAttribute('src');
+      img.classList.add('hidden');
+      if (mark) mark.classList.remove('hidden');
+    });
+  }
+
   function setRoom(room) {
     corridor.className = `plate corridor ${TREATMENT[room] || ''}`;
-    if (room === 'camera') {
-      placeholder.dataset.subject = 'camera';
-      showInnesto(innestoImg, 'camera', placeholder);
-      return;
-    }
-    if (room === 'plancia') {
-      placeholder.dataset.subject = 'meret';
-      showInnesto(innestoImg, 'meret', placeholder);
-      return;
-    }
-    innestoImg.classList.add('hidden');
+    innestoImg.className = 'innesto hidden';
     placeholder.classList.add('hidden');
+    if (room === 'camera') {
+      probeSlot('camera', () => {
+        corridor.src = SLOTS.camera;
+        corridor.classList.add('plate-camera');
+      }, () => {
+        corridor.src = CORRIDOR_PLATE;
+        placeholder.dataset.subject = 'camera';
+        placeholder.classList.remove('hidden');
+      });
+      return;
+    }
+    corridor.src = CORRIDOR_PLATE;
+    if (room === 'plancia') {
+      innestoImg.className = 'innesto meret-figure hidden';
+      showInnesto(innestoImg, 'meret', placeholder);
+      placeholder.dataset.subject = 'meret';
+    }
   }
 
   function showPlay() {
     menu.classList.remove('hidden');
+    ticks.classList.remove('hidden');
     splash.classList.add('hidden');
     terminal.classList.remove('hidden');
     corridor.classList.remove('hidden');
@@ -238,7 +232,13 @@ export function mount(root, app, options = {}) {
     if (result?.external) return;
     if (result?.neroToggle) {
       root.classList.toggle('nero', app.isNero());
+      input.focus();
       return;
+    }
+    const spoken = String(text ?? '').trim();
+    if (spoken) {
+      logText = `${logText}${spoken}\n`;
+      log.textContent = logText;
     }
     const state = app.getState();
     setRoom(state.room);
@@ -273,6 +273,7 @@ export function mount(root, app, options = {}) {
     ticks.classList.add('hidden');
     placeholder.classList.add('hidden');
     finale.classList.remove('hidden');
+    sealInnesto.className = 'seal-object hidden';
     showInnesto(sealInnesto, 'sigillo', null);
     listen.classList.remove('hidden');
     listen.focus();
@@ -378,11 +379,14 @@ export function mount(root, app, options = {}) {
     }
     system.classList.remove('hidden');
     const card = el('div', 'card');
+    card.append(el('p', 'edition-mark', `BETA · ${RELEASE}`));
+    card.append(el('p', '', 'Questa è una versione di prova. Qualcosa può rompersi e qualcosa cambierà.'));
+    card.append(el('p', '', 'Il registro resta su questo dispositivo e non viene mandato da nessuna parte.'));
     card.append(el('h1', '', copy.menu));
     card.append(el('p', '', 'Il testo della traversata resta su questo dispositivo. Si rilegge nel registro di bordo con un codice scelto da te. Se il codice si perde, il registro non si apre e si può solo cancellare. Non esce dal dispositivo. Lo cancelli solo tu.'));
     card.append(el('p', '', LIMITE_CODICE));
     const row = el('div', 'row');
-    const read = el('button', '', copy.codice.apri);
+    const read = el('button', '', copy.codice.leggi);
     read.type = 'button';
     const local = el('button', '', 'Cancella dati locali');
     local.type = 'button';
@@ -461,7 +465,7 @@ export function mount(root, app, options = {}) {
     if (!status.hasVault) {
       system.classList.remove('hidden');
       system.replaceChildren(el('div', 'card', null) );
-      system.firstChild.append(el('p', '', copy.vuoto), el('p', '', copy.nota));
+      system.firstChild.append(el('p', '', copy.vuoto));
       return;
     }
     system.classList.remove('hidden');
@@ -471,7 +475,7 @@ export function mount(root, app, options = {}) {
     field.inputMode = 'numeric';
     field.maxLength = 8;
     field.autocomplete = 'off';
-    const go = el('button', '', copy.codice.chiudi);
+    const go = el('button', '', copy.codice.leggi);
     go.type = 'button';
     card.append(el('p', '', copy.codice.apri), field, note, go);
     const wipe = el('button', '', copy.codice.cancella);
@@ -500,23 +504,7 @@ export function mount(root, app, options = {}) {
   function showRuns(runs) {
     mode = 'replay';
     replay.classList.remove('hidden');
-    replay.replaceChildren();
-    const video = document.createElement('video');
-    video.src = 'assets/video/falena.mp4';
-    video.playsInline = true;
-    video.controls = false;
-    replay.append(video);
-    const skip = () => {
-      video.pause();
-      video.remove();
-      window.removeEventListener('keydown', onKey);
-      paintRuns(runs);
-    };
-    const onKey = () => skip();
-    window.addEventListener('keydown', onKey);
-    video.addEventListener('ended', skip);
-    const played = video.play();
-    if (played) played.catch(() => { video.muted = true; video.play().catch(() => skip()); });
+    paintRuns(runs);
   }
 
   function paintRuns(runs) {
@@ -533,16 +521,22 @@ export function mount(root, app, options = {}) {
     text.style.top = `${GLASS.y * 100}%`;
     text.style.width = `${GLASS.w * 100}%`;
     text.style.height = `${GLASS.h * 100}%`;
+    text.append(el('p', '', copy.scorrimento));
+    const tags = copy.etichette;
     for (const run of runs) {
       const block = el('section', 'run');
       for (const line of run.lines || []) {
-        const row = el('p', '', line.text || '');
+        const row = document.createElement('p');
+        const mark = line.register === 'camera'
+          ? tags.camera
+          : line.role === 'player'
+            ? tags.tu
+            : tags.nave;
+        row.append(mark, document.createElement('br'), document.createTextNode(line.text || ''));
         block.append(row);
       }
       text.append(block);
     }
-    const note = el('p', '', replayCopy().nota);
-    text.append(note);
     moth.style.opacity = String(mothOpacity(0));
     text.addEventListener('scroll', () => {
       const max = text.scrollHeight - text.clientHeight;
@@ -576,12 +570,45 @@ export function mount(root, app, options = {}) {
     return preflight(0);
   }
 
+  function openMoth(done) {
+    const layer = el('div', 'moth-open');
+    const video = document.createElement('video');
+    video.src = 'assets/video/falena.mp4';
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    layer.append(video);
+    root.append(layer);
+    let started = false;
+    const finish = () => {
+      app.storage.set(KEYS.falena, '1');
+      video.pause();
+      layer.remove();
+      done();
+    };
+    video.addEventListener('error', finish);
+    video.addEventListener('ended', finish);
+    layer.addEventListener('pointerdown', () => {
+      if (!started) {
+        started = true;
+        const playing = video.play();
+        if (playing) playing.catch(finish);
+        return;
+      }
+      finish();
+    });
+  }
+
   function showSplash() {
+    if (app.storage.get(KEYS.falena) !== '1') {
+      openMoth(() => showSplash());
+      return;
+    }
     mode = 'splash';
     menu.classList.remove('hidden');
     system.classList.add('hidden');
     terminal.classList.add('hidden');
     splash.classList.remove('hidden');
+    ticks.classList.add('hidden');
   }
 
   function resume() {

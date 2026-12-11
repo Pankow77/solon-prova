@@ -1,13 +1,12 @@
-Metti qui il file e ricarica. Non serve altro.
+Lastre provvisorie di Rafael, in attesa del sì di Cristiano.
 
 camera.png
-La Camera di decompressione.
+La Camera di decompressione, al posto del corridoio quando si entra. Non è filtrata di nuovo: la lastra è già fredda.
 
 meret.png
-La figura di Meret.
+Ritaglio con trasparenza. La testa è intorno a x 1050 su 1792, così non cade sotto le echo-card.
 
 sigillo.png
-Il sigillo come immagine.
+L'oggetto del sigillo, ritagliato. Non sostituisce l'anello del reattore.
 
-Se il file non c'è, resta il segnaposto dichiarato.
-Non mettere un'immagine inventata al posto di questi file.
+Se un file manca, resta il segnaposto dichiarato.

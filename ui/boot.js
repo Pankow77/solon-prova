@@ -27,6 +27,6 @@ SafetyExternal.setHost({
 mount(document.getElementById('root'), app, {
   fast: false,
   curves: rules.featureCurves,
-  digits: rules.showLumenDigits,
+  digits: false,
   splash: presentation.splashPlate,
 });
