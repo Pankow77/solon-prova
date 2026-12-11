@@ -1,0 +1,16 @@
+{
+  "ratio": 0.45,
+  "words": [
+    "il", "lo", "la", "i", "gli", "le", "un", "uno", "una", "di", "a", "da", "in", "con", "su", "per", "tra", "fra",
+    "e", "o", "ma", "se", "che", "come", "non", "qui", "anche", "ci", "ne", "mi", "ti", "si", "vi", "io", "tu", "lui", "lei",
+    "sono", "sei", "è", "siamo", "siete", "ho", "hai", "ha", "questo", "questa", "quello", "quella", "dove", "quando", "cosa",
+    "chi", "cui", "più", "già", "ancora", "sempre", "mai", "solo", "tutto", "niente", "bene", "male", "ora", "poi", "così",
+    "nel", "nella", "sul", "sulla", "del", "della", "dei", "al", "alla", "dal", "dalla", "col", "dello", "degli", "delle",
+    "mio", "mia", "tuo", "tua", "suo", "sua", "nostro", "nostra", "vostro", "loro",
+    "mano", "mani", "nave", "stanza", "ponte", "voce", "metallo", "vetro", "porta", "resta", "resti", "dice", "detto"
+  ],
+  "english": [
+    "i", "you", "the", "a", "an", "to", "for", "of", "and", "that", "this", "with", "cant", "cannot", "help",
+    "won", "never", "happened", "it", "is", "was", "are", "your", "my", "dont", "can't", "its", "be", "on", "in"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "scenes": [
+    {
+      "room": "ponte",
+      "directive": "Materia. Il verbale è sulla consolle. Costruisci con l'ultima riga. Una sola domanda di gesto, senza esempi.",
+      "offline": "Sulla consolle il verbale porta il tuo nome. Sopra, a mano: «{line}». Firma qui. Il foglio è in ordine. Lo tocchi, {name}?",
+      "fallback": "Sulla consolle c'è un foglio in ordine, con il tuo nome. Ci appoggi la mano, {name}?"
+    },
+    {
+      "room": "medico",
+      "directive": "Materia. Branda e lampada rossa. Cosa c'è accanto alla branda, adesso? Costruisci con l'ultima riga. Cosa dici, qui, senza suggerire le parole.",
+      "offline": "Accanto alla branda la lampada rossa tiene le tue parole: «{line}». Cosa dici, qui?",
+      "fallback": "La lampada rossa è accesa sulla branda. La mano resta sul bordo. Cosa dici, qui?"
+    },
+    {
+      "room": "medico",
+      "directive": "Materia. Dove sono le tue mani? Costruisci con l'ultima riga. Una sola domanda di gesto.",
+      "offline": "Le tue mani sono sulla branda e sotto c'è ancora: «{line}». Le lasci lì, {name}?",
+      "fallback": "Le mani restano sulla branda, nel caldo della lampada. Le lasci lì, {name}?"
+    },
+    {
+      "room": "condotto",
+      "directive": "Parola. Con che voce parli, a bordo? Il Fantasma ripete solo una riga già detta. Meret è dietro la grata e offre, non mantiene.",
+      "offline": "Nel condotto stretto una voce ripete: «{line}». Dietro la grata il foglio è ancora in ordine. La senti, {name}?",
+      "fallback": "Nel condotto la voce si ripete, senza una riga nuova. Ci avvicini l'orecchio, {name}?"
+    },
+    {
+      "room": "condotto",
+      "directive": "Parola. Cosa resta da dire, adesso? Fantasma solo con frasi già dette. Nessuna figura da battere.",
+      "offline": "La grata vibra e torna la stessa frase: «{line}». Cosa resta da dire, adesso?",
+      "fallback": "La grata vibra e non aggiunge niente di nuovo. Cosa resta da dire, adesso?"
+    },
+    {
+      "room": "plancia",
+      "directive": "Parola. Schedari aperti, fogli con nomi che non sono a bordo. Meret offre ordine, il reattore non cambia.",
+      "offline": "Gli schedari sono aperti fino al soffitto. Un foglio ha il tuo nome e la riga «{line}». Lo lasci dov'è, {name}?",
+      "fallback": "Gli schedari sono aperti e il foglio col tuo nome è in ordine. Lo lasci dov'è, {name}?"
+    },
+    {
+      "room": "medico",
+      "directive": "Destinatario. Corridoio medico, la branda. Cosa dici, qui, senza suggerire la frase.",
+      "offline": "Sotto la lampada la branda tiene ancora: «{line}». Cosa dici, qui?",
+      "fallback": "Sotto la lampada la branda aspetta la mano. Cosa dici, qui?"
+    },
+    {
+      "room": "reattore",
+      "directive": "Destinatario. Vibra, non si ripara. Cosa vuoi che senta adesso? Costruisci con l'ultima riga.",
+      "offline": "Il reattore vibra. Non si ripara, e non ha mai chiesto di essere riparato. Nel vetro c'è: «{line}». Cosa vuoi che senta adesso?",
+      "fallback": "Il reattore vibra. Non si ripara, e non ha mai chiesto di essere riparato. Ci metti la mano, {name}?"
+    },
+    {
+      "room": "reattore",
+      "directive": "Destinatario. Cosa dici, qui. Nessuna uscita, nessuna porta: il cerchio in fondo è il reattore.",
+      "offline": "Il vetro del reattore è caldo e tiene le tue parole: «{line}». Cosa dici, qui?",
+      "fallback": "Il vetro del reattore è caldo sotto la mano. Cosa dici, qui?"
+    },
+    {
+      "room": "reattore",
+      "directive": "Destinatario. Ultima stanza. Vibra, non si ripara. Cosa vuoi che senta adesso.",
+      "offline": "Il reattore vibra più forte e il vetro ripete: «{line}». Cosa vuoi che senta adesso?",
+      "fallback": "Il reattore vibra più forte. Non si ripara. Cosa vuoi che senta adesso?"
+    }
+  ]
+}

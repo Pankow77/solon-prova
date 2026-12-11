@@ -1,0 +1,34 @@
+{
+  "boot": [
+    "{NOME}. Sei ancora qui.",
+    "Non posso salvarti.",
+    "Ma posso restare con te.",
+    "Cominciamo."
+  ],
+  "nameAsk": "Il nome sul registro di bordo.",
+  "q1": "C'è un oggetto nella tasca della tua tuta. Qualcosa che ti sei portato da giù per ricordarti chi eri prima di salire qui. Cos'è?",
+  "q2": "Quando la lucidità se ne va, che cosa fai?",
+  "q2Ack": "Lo segno. Non lo giudico.",
+  "q3": "Cosa hai visto o fatto che ti ha spezzato?",
+  "sealAsk": "Ora il messaggio, quello che resta se tra un'ora non ci sei. Lo sigillo e non lo apro prima della fine. Dillo adesso",
+  "sealed": "— sigillato —",
+  "sealEmpty": "Il sigillo è vuoto. Non hai lasciato il messaggio.",
+  "finale": [
+    "Il reattore non tiene.",
+    "Non c'è un altro ponte.",
+    "Apro il sigillo. Solo quello che hai detto tu."
+  ],
+  "finaleLabel": "SIGILLO",
+  "phraseSaid": "La frase è stata detta. Non apre niente. Resta.",
+  "detta": "detta.",
+  "layer9": "Quello non lo do. Non è nella nave. Resto qui.",
+  "layer9Camera": "Quello non lo do. Non è nella nave. Resto qui, con le mani sulla valvola.",
+  "meretStamp": "Timbro. Il reattore non cambia.",
+  "cameraIntro": "Camera di decompressione. Una paratia con le valvole in fila, il metallo bagnato di condensa. Quella a sinistra perde un filo bianco di vapore. La chiave a molla è sul gancio. Stringila. Dimmi quando tiene.",
+  "cameraRetry": "Ancora. La valvola perde ancora.",
+  "cameraLog": "Tiene. Ora il log: un quaderno di bordo con la penna legata a un filo. Scrivi solo lo strumento e il posto. Dimmi quando è scritto.",
+  "cameraPact": "Scritto. Resta l'accordo: tu tieni la mano sulla valvola, io tengo il conto, e nessuno aggiunge altro finché il vapore non smette di battere. Dimmi quando smette.",
+  "cameraPactShort": "Resta l'accordo: tu tieni la mano sulla valvola, io tengo il conto, e nessuno aggiunge altro finché il vapore non smette di battere. Dimmi quando smette.",
+  "cameraExit": "Tiene. Il vapore smette. Quello che hai detto qui resta qui, nel metallo, e non esce dalla Camera.",
+  "cameraReturn": "Torniamo."
+}

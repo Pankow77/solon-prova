@@ -1,0 +1,7 @@
+{
+  "splashPlate": "red",
+  "splashPlates": {
+    "red": "assets/lastre/splash-title-red.png",
+    "green": "assets/lastre/splash-title-green.png"
+  }
+}

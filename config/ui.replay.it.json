@@ -1,0 +1,29 @@
+{
+  "grafica": "TODO",
+  "posizione": "TODO",
+  "font": "TODO",
+  "colori": "TODO",
+  "menu": "TODO",
+  "scorrimento": "TODO",
+  "etichette": "TODO",
+  "vuoto": "TODO",
+  "nota": "TODO (grafica e posizione da Cristiano, rifinitura Rafael)",
+  "codice": {
+    "imposta": "Il registro si chiude con un codice scelto da te. Serve per riaprirlo. Non viene scritto da nessuna parte.",
+    "lunghezza": "Da quattro a otto cifre.",
+    "ripeti": "Ripetilo.",
+    "nonCoincide": "Non coincide. Ancora una volta.",
+    "soloCifre": "Quattro cifre almeno, otto al massimo. Solo cifre.",
+    "chiudi": "Chiudi il registro",
+    "apri": "Il registro è chiuso. Dimmi il codice.",
+    "sbagliato": "Non è questo. Il registro resta chiuso.",
+    "attesa": "Aspetta ancora un poco prima di riprovare.",
+    "perso": "Senza il codice il registro non si apre. Si può solo cancellare.",
+    "cancella": "Cancella il registro",
+    "conferma": "Il registro verrà cancellato e non si recupera. Confermi?",
+    "cambia": "Cambia il codice",
+    "serveVecchio": "Per cambiare il codice serve quello di adesso.",
+    "nuovo": "Il codice nuovo.",
+    "cambiato": "Il codice è cambiato. Il registro è stato richiuso."
+  }
+}

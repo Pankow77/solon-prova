@@ -1,0 +1,10 @@
+TERMINUS-OMNI / ΣΟΛΟΝ — cartella statica.
+
+Si serve così com'è, anche sotto un sottopercorso (per esempio https://utente.github.io/nome-repo/).
+L'entrata è index.html. I percorsi sono relativi: non serve un server Node.
+
+Per GitHub Pages, copia il contenuto di questa cartella (index.html alla radice del sito) e lascia .nojekyll.
+Il registro si sigilla nel browser solo su https, oppure su localhost. Non pubblicare il link.
+
+Questa build non ha dev.html, non legge ?fast ?digits ?curves, non contiene chiavi e non chiama nessun server.
+La voce è quella di bordo, sul dispositivo. Il registro resta cifrato solo su questo dispositivo.

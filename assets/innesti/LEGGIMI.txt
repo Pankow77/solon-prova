@@ -1,0 +1,13 @@
+Metti qui il file e ricarica. Non serve altro.
+
+camera.png
+La Camera di decompressione.
+
+meret.png
+La figura di Meret.
+
+sigillo.png
+Il sigillo come immagine.
+
+Se il file non c'è, resta il segnaposto dichiarato.
+Non mettere un'immagine inventata al posto di questi file.

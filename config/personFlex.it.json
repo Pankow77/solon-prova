@@ -1,0 +1,29 @@
+{
+  "pronouns": {
+    "io": "tu",
+    "me": "te",
+    "mi": "ti",
+    "mio": "tuo",
+    "mia": "tua",
+    "miei": "tuoi",
+    "mie": "tue",
+    "ci": "ci"
+  },
+  "verbs": {
+    "ho": "hai",
+    "sono": "sei",
+    "faccio": "fai",
+    "vado": "vai",
+    "sto": "stai",
+    "do": "dai",
+    "so": "sai",
+    "devo": "devi",
+    "posso": "puoi",
+    "voglio": "vuoi",
+    "dico": "dici",
+    "esco": "esci",
+    "bevo": "bevi",
+    "tengo": "tieni",
+    "vengo": "vieni"
+  }
+}

@@ -1,0 +1,3 @@
+IBM Plex Mono — Copyright 2017 IBM Corp. Licensed under the SIL Open Font License 1.1.
+EB Garamond — Copyright 2017 The EB Garamond Project Authors. Licensed under the SIL Open Font License 1.1.
+I file dei font sono nel bundle per l'uso offline. Nessun font è caricato da una rete.

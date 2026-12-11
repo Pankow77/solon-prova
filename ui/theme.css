@@ -1,0 +1,56 @@
+:root {
+  --black: #000000;
+  --black-2: #050505;
+  --black-3: #0a0a0a;
+  --ink: #1c1c1c;
+  --metal: #1a1a1a;
+  --metal-2: #2f2f2f;
+  --slate: #2f4f4f;
+  --cyan: #00ffff;
+  --cyan-2: #40e0d0;
+  --cyan-3: #5ff2ff;
+  --cyan-4: #70ffff;
+  --cyan-soft: #a0e6ff;
+  --white: #ffffff;
+  --paper: #fdfdfd;
+  --reactor: #ff0000;
+  --reactor-hot: #ff0033;
+  --reactor-2: #ff2b3c;
+  --reactor-3: #ff3131;
+  --reactor-deep: #e0262b;
+  --core: #ffc0c0;
+  --hazard: #d6c200;
+  --system-bg: #f4f1ea;
+  --system-fg: #1a1a1a;
+  --system-line: #c8c2b8;
+  --phosphor: #f4d2d2;
+  --muted: #5a6270;
+  --panel: #10141f;
+  --panel-line: #1e2a33;
+  --hs-cyan: #1ed8f5;
+  --hs-green: #3cff3c;
+  --alarm: #e0303a;
+  --alarm-bg: #2a0f12;
+  --grid: #0e1a1e;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/IBMPlexMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/IBMPlexMono-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../assets/fonts/EBGaramond-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}

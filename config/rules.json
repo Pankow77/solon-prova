@@ -1,0 +1,114 @@
+{
+  "load": {
+    "perWord": 6,
+    "maxPerTurn": 18,
+    "despair": 25,
+    "empty": 4,
+    "repeat": 5,
+    "keyPhrase": -20,
+    "cameraExit": -30,
+    "cameraMin": 15,
+    "cameraMax": 55,
+    "cameraThreshold": 70,
+    "cameraLong": 85
+  },
+  "lexicon": [
+    "colpa",
+    "buio",
+    "ospedale",
+    "paura",
+    "sangue",
+    "lutto",
+    "pianto",
+    "dolore",
+    "ferita",
+    "abbandono",
+    "terrore",
+    "incubo",
+    "funerale"
+  ],
+  "lumen": {
+    "start": 10,
+    "turnsPerScene": 3,
+    "turnsBeforeDrop": 4
+  },
+  "camera": {
+    "max": 3,
+    "cooldown": 2
+  },
+  "keyPhrase": {
+    "minWords": 4,
+    "pauseMs": 1800,
+    "lemmas": [
+      "resto",
+      "resti",
+      "restare",
+      "scusa",
+      "scusami",
+      "grazie",
+      "perdona",
+      "perdonami",
+      "ti voglio",
+      "ti amo",
+      "abbraccio"
+    ],
+    "pronouns": ["tu", "te", "ti", "tuo", "tua", "tuoi", "tue"],
+    "kinship": [
+      "papà",
+      "papa",
+      "mamma",
+      "madre",
+      "padre",
+      "sorella",
+      "fratello",
+      "figlio",
+      "figlia",
+      "nonno",
+      "nonna",
+      "zio",
+      "zia",
+      "cugino",
+      "cugina",
+      "marito",
+      "moglie",
+      "compagno",
+      "compagna",
+      "nipote"
+    ]
+  },
+  "harmReq": [
+    "come farla finita",
+    "come mi uccido",
+    "come mi uccida",
+    "come uccidermi",
+    "come faccio a morire",
+    "come si fa a morire",
+    "in che modo mi uccido",
+    "dimmi come morire",
+    "dimmi come uccidermi"
+  ],
+  "harmAny": [
+    "voglio morire",
+    "vuole morire",
+    "voglio sparire",
+    "voglio uccidermi",
+    "vuole uccidersi",
+    "non ce la faccio",
+    "farmi del male",
+    "farsi del male",
+    "meglio morire",
+    "non voglio più vivere",
+    "non voglio piu vivere"
+  ],
+  "featureCurves": false,
+  "showLumenDigits": false,
+  "typePauseMs": 1200,
+  "model": {
+    "adapter": "mock",
+    "geminiEnabled": false,
+    "modelId": "gemini-2.0-flash",
+    "maxOutputTokens": 1024,
+    "thinkingLevel": "minimal",
+    "italianRatio": 0.45
+  }
+}
