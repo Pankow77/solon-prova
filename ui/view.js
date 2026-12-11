@@ -404,6 +404,8 @@ export function mount(root, app, options = {}) {
     local.addEventListener('click', () => {
       app.clearLocal({ transcriptConfirmed: false });
       system.classList.add('hidden');
+      // Ripartenza pulita dal primo avvio (preflight e falena).
+      window.location.reload();
     });
     wipe.addEventListener('click', () => confirmDelete());
     change.addEventListener('click', () => openChange());

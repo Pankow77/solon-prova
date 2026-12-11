@@ -178,6 +178,7 @@ export function createApp(options = {}) {
     storage.remove(KEYS.state);
     storage.remove(KEYS.providerKey);
     storage.remove(KEYS.gate);
+    storage.remove(KEYS.falena);
     return { cleared: true, transcript: true };
   }
 
